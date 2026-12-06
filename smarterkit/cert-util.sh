@@ -83,7 +83,7 @@ issue_cert() {
 
 req_cert() {
   ALTNAME=$(tr a-z A-Z <<< $1)_ALTNAME # bash-3.2 compatible alternative to ALTNAME=${1@U}_ALTNAME
-  openssl req -config <(cert_cnf) -addext "subjectAltName = ${!ALTNAME}" -new -nodes -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -keyout ${1}.key -out ${1}.csr -subj "/CN=${T}/O=isvgim/DC=isvgim"
+  openssl req -config <(cert_cnf) -addext "subjectAltName = ${!ALTNAME}" -new -nodes -newkey ec -pkeyopt ec_paramgen_curve:secp384r1 -keyout ${1}.key -out ${1}.csr -subj "/CN=${T}/O=isvgim/DC=isvgim"
 }
 
 mkdir -p $CERT_DIR && cd $CERT_DIR || abort "cannot change to $CERT_DIR"
@@ -91,7 +91,7 @@ mkdir -p $CERT_DIR && cd $CERT_DIR || abort "cannot change to $CERT_DIR"
 case $OP in
   create)
     # setup CA if it does not exist
-    [ -f isvgimRootCA.key ] || openssl ecparam -genkey -name prime256v1 -out isvgimRootCA.key
+    [ -f isvgimRootCA.key ] || openssl ecparam -genkey -name secp384r1 -out isvgimRootCA.key
     [ -f isvgimRootCA.crt ] || openssl req -config <(cert_cnf) -extensions ca_ext -x509 -new -nodes -key isvgimRootCA.key -sha256 -days 3650 -out isvgimRootCA.crt -subj "/CN=rootCA/O=isvgim/DC=isvgim"
     for T in isvgim mq ${INCLUDE//,/ }; do
       [ -f ${T}.csr ] || req_cert $T || abort "failed to create certificate request for $T"
