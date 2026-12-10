@@ -2,6 +2,35 @@
 
 All notable changes to this project will be documented in this file.
 
+## 2.5.4 (2026-12-10)
+
+This version enables the deployment of all 3 editions and hardens certificates
+
+In addition to IVIG Lifecycle edition, Enterprise and Compliance editions can also be deployed. While the Analytics Module is not supported (documented as out of scope), some features of IVIG Enterprise and Compliance, such as Access Risk Control, become available if an appropriate license key is provided via `general.license.riskKey`.
+
+Pod annotations for product ID and name will be set dynamically based on the type of the risk key. In this step, validity of the license key is not checked, the decision is based merely on the type of the key.
+
+On each start of IVIG, the first pod (the replica with ordinal index 0 of the StatefulSet `isvgim`) will process the risk key as follows:
+- key is extracted from `general.license.riskKey`
+- valid keys are used to update global settings in the database
+- any previously configured key is replaced by the currently provided valid key
+- any invalid key is silently skipped
+- if the DB cannot be reached, the pod still starts with any key already stored
+- for practical reasons, this logic is carried out with a timeout of 7 seconds
+- when done or timed out, the default startup sequence of the pod is executed
+
+Once the application is up and running, the product edition activated can be confirmed on the Admin UI (under About/Edition).
+
+Another enhancement is to use secp384r1 elliptic curve to generate certificates.
+
+Elliptic curve prime256v1 (also known as NIST P-256) is no longer recommended for new deployments and is being phased out for existing ones.
+
+New certificate signing requests will automatically be generated with secp384r1 (NIST P-384) private keys, and any new internal CA will use such private key as well.
+
+To switch to secp384r1 keys, remove `*.csr` and `isvgimRootCA.*` and run `cert-setup.sh` (without arguments) or for finer-grained control `cert-util.sh --create` with additional options as required. (One may manage certificates via alternative means, e.g. to enable custom PKI integrtion.) Once done, make sure to update secrets in Vault or other external secret provider if external secrets are used. Changes will take effect once pods are restarted.
+
+This update is made due to recent discoveries in cryptanalytics also echoed by government security advisories and CA distrust deadlines of all major web browsers. The measure provides a transition until publicly trusted post-quantum TLS certificates are supported in browsers and all components support Merkle Tree Certificates or Composite ML-DSA.
+
 ## 2.5.3 (2026-11-19)
 
 This version optimizes health check probes and extends deadlock elimination
@@ -70,7 +99,7 @@ Further, this version adds a minor improvement to ensure idempotent behavior of 
 
 ## 2.5.0 (2026-10-22)
 
-This version enables and upgrade to IVIG 11.0.3.0 and delivers improvements.
+This version enables an upgrade to IVIG 11.0.3.0 and delivers improvements.
 
 A couple of major enhancements shipped with 11.0.3.0 such as FIPS related improvements, ISVART as well as several bugfixes have already been included in 2.4.1, 2.4.7, 2.4.8, 2.4.10 and 2.4.11 (see details in the changelog sections of these versions). This changelog section only lists updates since the last release of this project.
 

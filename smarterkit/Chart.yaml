@@ -1,15 +1,12 @@
 apiVersion: v2
 name: ivig-idm
-description: An alternative helm chart to deploy IBM Verify Identity Governance
+description: An alternative Helm chart to deploy IBM Verify Identity Governance
 
 type: application
 
-# This is the chart version. This version number should be incremented each time you make changes
-# to the chart and its templates, including the app version.
-# Versions are expected to follow Semantic Versioning (https://semver.org/)
-version: 2.5.3
+# The chart version follows Semantic Versioning (https://semver.org/)
+version: 2.5.4
 
-# This is the version number of the application being deployed. This version number should be
-# incremented each time you make changes to the application. Versions are not expected to
-# follow Semantic Versioning. They should reflect the version the application is using.
+# This is the version of the application being deployed. It reflects the product
+# version in its original format.
 appVersion: 11.0.3.0

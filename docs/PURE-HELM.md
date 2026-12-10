@@ -253,7 +253,7 @@ $ cd smarterkit
 $ ./cert-setup.sh
 ```
 
-Elliptic Curve prime256v1 keys and certificates are created for the following when `cert-setup.sh` is run:
+Elliptic Curve secp384r1 keys and certificates are created for the following when `cert-setup.sh` is run:
 - `isvgimRootCA`
 - `isvgim`
 - `mq`
