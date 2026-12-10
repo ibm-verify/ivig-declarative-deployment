@@ -35,11 +35,19 @@ spec:
         app: isvgim
         {{- include "extra" (list . "labels.pod.isvgim") }}
       annotations:
-        {{- include "extra" (list . "annotations.pod.isvgim") }}
-        productName: "IBM Verify Identity Governance Lifecycle"
-        productId: "1fcf57ba04ee4a779a860a8d1fac675e"
+        {{- $h := .Values.general.license.riskKey | default "License" | trunc 1 }}
+        {{- $d := dict
+          "E" (dict "suffix" "Enterprise" "id" "b4e21aac6fca426ebbb6927d47cbf635")
+          "C" (dict "suffix" "Compliance" "id" "5a6909cef7c04434814c44642e031a44")
+          "L" (dict "suffix" "Lifecycle"  "id" "1fcf57ba04ee4a779a860a8d1fac675e")
+        }}
+        {{- with (get $d $h | required "Malformed risk key!" ) }}
+        productName: "IBM Verify Identity Governance {{ .suffix }}"
+        productId: {{ .id | quote }}
+        {{- end }}
         productMetric: "{{ .Values.licenseType }}_VALUE_UNIT"
         productChargedContainers: "All"
+        {{- include "extra" (list . "annotations.pod.isvgim") }}
     spec:
       serviceAccountName: hazelcast-sa
       imagePullSecrets:
@@ -53,6 +61,7 @@ spec:
         - >
           cp -rLv /tmp/isvgimdata/* /opt/ibm/wlp/usr/servers/defaultServer/config/data/ &&
           /work/util/fixup.sh /work/util/{{ .Chart.AppVersion }}-tweaks.patch &&
+          /work/util/process-risk-key.sh &&
           /work/initIMContainer.sh
         ports:
         - containerPort: {{ .Values.services.isvgim.ports.https }}
