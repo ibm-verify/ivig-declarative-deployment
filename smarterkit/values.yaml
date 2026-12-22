@@ -9,16 +9,16 @@ clusterUrl: https://kubernetes.default.svc
 
 images:
   isvart: icr.io/isvg/adapter-runtime:11.0.3.0
-  isvgim: icr.io/isvg/identity-manager:11.0.3_FP0000_HF01
+  isvgim: icr.io/isvg/identity-manager:11.0.3.1
   isvdi: icr.io/isvdi/verify-directory-integrator-dispatcher:11.0.0.1
-  isvd: icr.io/isvd/verify-directory-server:11.0.0.1
-  isvdproxy: icr.io/isvd/verify-directory-proxy:11.0.0.1
-  isvdseed: icr.io/isvd/verify-directory-seed:11.0.0.1
-  mq: icr.io/isvg/mq:10.0.0.0
+  isvd: icr.io/isvd/verify-directory-server:11.0.2.0
+  isvdproxy: icr.io/isvd/verify-directory-proxy:11.0.2.0
+  isvdseed: icr.io/isvd/verify-directory-seed:11.0.2.0
+  mq: icr.io/isvg/mq:10.0.0.6
   postgres: postgres:15.18-bookworm
   kuberbac: icr.io/isvg/kube-rbac-proxy:v0.16.0
   kubegres: icr.io/isvg/kubegres:1.19
-  riskengine: icr.io/isvg/ivig-ae:11.0.3.0
+  riskengine: icr.io/isvg/ivig-ae:11.0.3.1
 
 storage:
   className: local-path

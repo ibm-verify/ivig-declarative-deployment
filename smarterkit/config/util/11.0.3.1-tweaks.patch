@@ -1,0 +1,13 @@
+#!/bin/bash
+# Copyright IBM Corp. 2026
+# SPDX-License-Identifier: MIT
+
+sha1sum -c - << 'EOF' || exit 1
+c9a137d7ecaa05d59f97d9eae2d6abf3c1982d37  work/DBPurge.sh
+79f1ee3ee8205fbd5a14ea11c2709c9ee8252442  opt/ibm/wlp/usr/servers/defaultServer/jvm.options
+EOF
+
+sed -i -e '$s/-Xmx[0-9]\+m/-Xmx4096m/' work/DBPurge.sh
+
+sed -i -e '2s/-Xmx4096m/-Xmx16384m/' opt/ibm/wlp/usr/servers/defaultServer/jvm.options
+
