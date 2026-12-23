@@ -2,6 +2,32 @@
 
 All notable changes to this project will be documented in this file.
 
+## 2.5.5 (2026-12-24)
+
+This version enables upgrade to IVIG 11.0.3.1 and eliminates a cosmetic error
+
+The upgrade to 11.0.3.1 per se does not require changes to Helm templates. Container image tags are updated and dynamic patching is extended to cover the new IVIG version. A brief summary of changes is listed below.
+
+Update image tags in `values.yaml` as follows:
+- IVIG and AE to 11.0.3.1
+- ISVD components to 11.0.2.0
+- MQ to 10.0.0.6
+
+Add tweaks patch for 11.0.3.1 with the following updates compared to tweaks patch for 11.0.3.0:
+- remove 2 changes for `processOptions.sh` shipped with 11.0.3.1
+- remove 1 change for `migrateKeystore.sh` shipped with 11.0.3.1
+- add new patch for `processOptions.sh` to eliminate cosmetic error (see below)
+
+Eliminate cosmetic decryption error during liberty metrics setup:
+
+With 11.0.3.0, the upstream product changed the way how liberty password is configured. A password provided via `server.options.data` is now expected to be encrypted via `encryptionHelper.sh`, cleartext password will not work any more.
+
+Unfortunately, this updated behavior still requires one to store the encrypted password in Git. The design principles of the declarative deployment method are in confict with requiring the end user to store password even in encrypted form in Git, therefore, dynamic injection of the liberty password from an external source (such as Vault) via External Secrets is still the recommended approach.
+
+While dynamic injection continued to work on 11.0.3.0 (after hotpatching), a cosmetic issue was observed: error CTGIMO047E printed to standard output and a log entry capturing a stack trace of `IllegalBlockSizeException` during startup of the main container (during `processOptions.sh` execution). This harmless but misleading output is eliminated by a new hotpatch against `processOptions.sh` which simply skips a decryption attempt if no password was provided via config in `server.options.data` (set to `null` which is strongly recommended with declarative deployment since version 2.3.7).
+
+With the new hotpatch, an externally injected liberty metrics password takes precendence over one set in config via `server.options.data`.
+
 ## 2.5.4 (2026-12-10)
 
 This version enables the deployment of all 3 editions and hardens certificates

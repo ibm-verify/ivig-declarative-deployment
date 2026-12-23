@@ -146,5 +146,5 @@ A bug inherited from the original product is corrected. Platform credentials (sp
 
 Multiple bugs were introduced in 11.0.2.0 with the common root cause of improper quoting preventing wildcard expansion in shell scripts and thereby breaking functionality that used to work in earlier versions.
 - Custom java extensions such as workflow, script or REST, are not loaded *Patch accepted and included in 11.0.3.0*
-- Broken keystore migration (superseded in this project, but fixing anyway) *Fixed in 11.0.3.0, but better fix available*
+- Broken keystore migration (superseded in this project, but fixing anyway) *Fixed in 11.0.3.0, but better fix available* *Patch accepted and included in 11.0.3.1*
 - Broken certificate renewal (obsoleted by this project, but fixing anyway) *Patch accepted and included in 11.0.3.0*

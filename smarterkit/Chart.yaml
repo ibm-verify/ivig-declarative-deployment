@@ -5,7 +5,7 @@ description: An alternative Helm chart to deploy IBM Verify Identity Governance
 type: application
 
 # The chart version follows Semantic Versioning (https://semver.org/)
-version: 2.5.4
+version: 2.5.5
 
 # This is the version of the application being deployed. It reflects the product
 # version in its original format.

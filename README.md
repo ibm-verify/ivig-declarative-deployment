@@ -2,6 +2,8 @@
 
 Alternative deployment method for IBM Verify Identity Governance for GitOps-driven K8s environments
 
+**Notice:** This open-source project delivers a Helm chart that deploys IBM Verify Identity Governance (IVIG), which is commercial software with its own licensing terms. The Helm chart itself is merely a deployment recipe that references container images but does not redistribute the commercial software binaries or container images inside the chart. The license agreement of IBM Verify Identity Governance is published under [License Information for Product ID 5725-T18](https://www.ibm.com/about/software-licensing/us-en/product_search?search=5725-T18&type=pid) for each version and edition of the product. The user has to indicate the acceptance of the license agreement via an explicit gate and provide activation codes and license keys for the IBM products to be deployed.
+
 ## Goals and Scope
 
 The goal of the project is to provide an alternative deployment concept which allows deploying IVIG from scratch via GitOps-driven continuous delivery - which is standard in cloud native environments.
@@ -46,6 +48,7 @@ This project delivers a Helm chart that deploys IBM Verify Identity Governance. 
 - 11.0.1.1_IF1 (as of chart 2.3.1)
 - 11.0.2.0 (as of chart 2.4.0)
 - 11.0.3.0 (as of chart 2.5.0)
+- 11.0.3.1 (as of chart 2.5.5)
 
 There is no intention to backport newer chart versions to support older IVIG versions. A version history including all notable changes is maintained in the [Changelog](CHANGES.md). This document covers the most recent version of the Helm chart. Older versions of documentation for older chart version can be retrieved from Git history.
 
@@ -89,7 +92,7 @@ This section is intended for users intimately familiar with IVIG, Kubernetes and
 
 The code listing below covers a minimal setup from scratch, assuming the user already established `kubectl` connectivity to a K8s cluster which has a storage class called 'local-path'.
 
-**Note:** Due to legal restrictions, no license keys are distributed in this repo. The user has to accept the license and provide activation/license keys for the IBM products to be deployed.
+**Note:** Due to legal restrictions, no license keys are distributed in this repo. The user has to indicate the acceptance of the license agreement and provide activation codes and license keys for the IBM products to be deployed.
 
 ```
 git clone https://github.com/ibm-verify/ivig-declarative-deployment.git
